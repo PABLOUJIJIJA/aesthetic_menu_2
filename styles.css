@@ -1,0 +1,155 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --backgorund-color: #FAF3E0;
+    --font-color: #000a;
+    --section_1: #EADBC8;
+    --section_2: #DAC0A3;
+    --section_3: #C8AE7D;
+    --section_4: #A9907E;
+    --section_5: #8D7B68;
+    --section_6: #5C4B3B;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: var(--backgorund-color);
+    color: var(--font-color);
+    width: 100dvw;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: clamp(16px, 1.2dvw, 30px);
+}
+
+.nav {
+    width: 80%;
+    height: 90%;
+    gap: 10px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+}
+
+.nav__section {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.div__icon {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--font-color);
+    border-radius: 15px;
+    box-shadow: 5px 5px 10px #0005;
+    padding: 0;
+    transform: translateY(0);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    position: absolute;
+}
+
+.div__icon span {
+    font-size: 2.5em;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section__info {
+    position: absolute;
+    visibility: hidden;
+    opacity: 0;
+    color: var(--font-color);
+    width: 80%;
+    text-align: center;
+    transform: translateY(50px);
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.section__info p {
+    text-align: justify;
+}
+
+.nav__section:first-child .div__icon {
+    background-color: var(--section_1);
+}
+
+.nav__section:nth-child(2) .div__icon {
+    background-color: var(--section_2);
+}
+
+.nav__section:nth-child(3) .div__icon {
+    background-color: var(--section_3);
+}
+
+.nav__section:nth-child(4) .div__icon {
+    background-color: var(--section_4);
+}
+
+.nav__section:nth-child(5) .div__icon {
+    background-color: var(--section_5);
+}
+
+.nav__section:nth-child(6) .div__icon {
+    background-color: var(--section_6);
+}
+
+
+.nav__section:hover, .nav__section:focus-within{
+    cursor: pointer;
+    outline: 0;
+}
+
+.nav__section:hover .section__info, .nav__section:focus-within .section__info {
+    visibility: visible;
+    opacity: 1;
+    font-size: .9em;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    top: 25%;
+    overflow: hidden;
+}
+
+.nav__section:hover .div__icon, .nav__section:focus-within .div__icon  {
+    height: 3em;
+    width: 3em;
+    padding: 10px;
+    border-radius: 50%;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    top: 15%;
+}
+
+.nav__section:hover .div__icon span, .nav__section:focus-within .div__icon span  {
+    font-size: 1.8em;
+}
+
+@media screen and (max-width:800px) {
+    .nav {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 1fr 1fr 1fr;
+    }
+
+    .nav__section:hover .section__info, .nav__section:focus-within .section__info {
+        top: 10%;
+        font-size: .75em;
+    }
+
+    .nav__section:hover .div__icon, .nav__section:focus-within .div__icon {
+        top: 5%;
+    }
+
+}
